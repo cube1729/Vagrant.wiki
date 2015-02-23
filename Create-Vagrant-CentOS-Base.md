@@ -105,35 +105,36 @@ Shutdown the VM
 
 
 ## Package Image and Create First Vagrant Box
-- Open GIT bash and change to the directory where the .vbox file of the VM exists.
+Open GIT bash and change to the directory where the .vbox file of the VM exists.
 
     cd ~/VirtualBox\ VMs/vagrant-centos7/
 
-- Package the new VM as a Vagrant box
+Package the new VM as a Vagrant box
 
     vagrant package --base vagrant-centos7 --output centos7.box
 
-- Add the new package to Vagrant
+Add the new package to Vagrant
+
 
     vagrant box add centos7 centos7.box
 
-- Create a new directory to for the first vagrant machine
+Create a new directory to for the first vagrant machine
 
     mkdir -p ~/Vagrant/Test1
 
-- Change to this location
+Change to this location
 
     cd ~/Vagrant/Test1
 
-- Initiate Vagrant to use the new CentOS image
+Initiate Vagrant to use the new CentOS image
 
     vagrant init centos7
 
-- Start new machine - You will get an error message relating to Vbox guest additions you can ignore this.
+Start new machine - You will get an error message relating to Vbox guest additions you can ignore this.
 
     vagrant up
 
-- SSH to new machine
+SSH to new machine
 
     vagrant ssh
 
