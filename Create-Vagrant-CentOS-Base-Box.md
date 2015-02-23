@@ -1,4 +1,4 @@
-# Create Vagrant CentOS Base
+# Create Vagrant CentOS Base Box
 
 Created: 23.02.2015
 This step by step was created on a Windows 8.1 box using Vagrant 1.7.2, Virtual Box 4.3.22 and CentOS 7.0.1406 Minimum Install.
