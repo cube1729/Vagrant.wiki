@@ -95,7 +95,18 @@ Creare SSH directory and place vagrant keys
 
 Change SSH directory owner and permissions
 
-    chmod 600 /homs/vagrant/.ssh/autorized_keys && chown -R vagrant:vagrant /home/vagrant/.ssh
+    chmod 600 /home/vagrant/.ssh/autorized_keys && chown -R vagrant:vagrant /home/vagrant/.ssh
+
+###Virtualbox Addition Tools
+This step is not required but can add additional functionality such as sharing host and guess directories.
+
+First, select devices from within the VirtualBox window and select "Insert Guest Additions CD Image"
+Mount the cdrom
+
+    mkdir /media/cdrom && mount /dev/cdrom /media/cdrom
+
+
+
 
 ###Final Cleanup
 Cleanup
