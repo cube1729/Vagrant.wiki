@@ -26,6 +26,7 @@ This step by step was created on a Windows 8.1 box using Vagrant 1.7.2, Virtual 
 - Reboot when install is complete.
 
 ##Configure CentOS
+###Configure Networking
 Identify the network interface - This code captures the NIC as a variable that is used later.
 
     ifc=`ls /etc/sysconfig/network-scripts/ifcfg-* | grep -v '\ifcfg-lo'`
@@ -47,6 +48,7 @@ Restart networking
     service network restart
 
 
+###Updates and Software
 Update and Upgrade
 
     yum update -y && yum upgrade -y
@@ -62,7 +64,10 @@ Enable ntp and ssh
     systemctl enable sshd.service && systemctl enable ntpd.service
 
 
-Disable iptables (Not required for vagrant test)
+###Disable iptables and SElinux
+I have removed this to make setup simpler for a local test machine. This is not recommended for production. 
+
+Disable iptables
 
     systemctl disable iptables.service && systemctl disable ip6tables.service
 
@@ -72,6 +77,7 @@ Change Selinux to Permissive
     sed -i "s/^SELINUX=.*/SELINUX=permissive/" /etc/selinux/config
 
 
+###Create Vagrant User and permissions
 Create vagrant user and set password
 
     useradd -m vagrant && echo vagrant | passwd vagrant --stdin
@@ -91,7 +97,7 @@ Change SSH directory owner and permissions
 
     chmod 600 /homs/vagrant/.ssh/autorized_keys && chown -R vagrant:vagrant /home/vagrant/.ssh
 
-
+###Final Cleanup
 Cleanup
 
     rm $ifc.bak
@@ -137,4 +143,3 @@ Start new machine - You will get an error message relating to Vbox guest additio
 SSH to new machine
 
     vagrant ssh
-
