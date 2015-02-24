@@ -56,7 +56,7 @@ Update and Upgrade
 
 Install required apps
 
-    yum install -y openssh-server ntp git gcc kernel-devel wget bzip2
+    yum install -y openssh-server ntp git gcc kernel-devel make wget bzip2
 
 
 Enable ntp and ssh
