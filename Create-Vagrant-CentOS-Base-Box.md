@@ -100,10 +100,18 @@ Change SSH directory owner and permissions
 ###Virtualbox Addition Tools
 This step is not required but can add additional functionality such as sharing host and guess directories.
 
-First, select devices from within the VirtualBox window and select "Insert Guest Additions CD Image"
-Mount the cdrom
+First, reboot the system.
+
+    shutdown -r now
+
+Once restarted select devices from within the VirtualBox window and select "Insert Guest Additions CD Image" and then Mount the cdrom.
 
     mkdir /media/cdrom && mount /dev/cdrom /media/cdrom
+
+
+Install the guest additions
+
+    cd /media/cdrom && sudo ./VBoxLinuxAdditions.run
 
 
 
@@ -111,8 +119,7 @@ Mount the cdrom
 ###Final Cleanup
 Cleanup
 
-    rm $ifc.bak
-    rm -rf /tmp/* && rm -f /var/log
+    rm -rf /tmp/*
     yum clean all && history -c
 
 
