@@ -45,7 +45,7 @@ Edit network config to remove the hardware address and ensure the interface is u
 
 Restart networking
 
-    service network restart
+    systemctl restart network.service
 
 
 ###Updates and Software
