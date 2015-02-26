@@ -11,7 +11,7 @@ This step by step was created on a Windows 8.1 box using Vagrant 1.7.2, Virtual 
 ##Create Centos VM
 - Download the CentOS minimum instal ISO from http://isoredirect.centos.org/centos/7/isos/x86_64/
 - Launch VirtualBox and create a new Centos VM. Give it a descriptive name such as "vagrant-centos7", select Linux as the type and RedHat as the version.
-- You can keep the Memory amount to default but I like to increase to 1024Mb.
+- You can keep the Memory amount to default.
 - Accept the default to create a virtual hard drive, use the VirtualBox VDI, keep dynamic allocation and keep the default size of 8Gb.
 - Disable Audio and USB
 - Ensure network adaptor is configured as NAT.
