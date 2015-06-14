@@ -44,7 +44,8 @@ Install required apps
     apt-get install linux-headers-generic build-essential dkms -y
 
 ###Add Vagrant User to sudoers
-echo "vagrant ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+
+    echo "vagrant ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 
 ###Virtualbox Addition Tools
 This step is not required but can add additional functionality such as sharing host and guess directories.
@@ -57,46 +58,19 @@ Once restarted login then select devices from within the VirtualBox window and s
 
     mount /dev/cdrom /media/cdrom
     sh /media/cdrom/VBoxLinuxAdditions.run
+    umount /media/cdrom
+    apt-get clean
 
-### Add vagrant non-secur key
+### Add vagrant non-secur keyhist
 Change back to vagrant user (exit)
 
-    mkdir .ssh
+    mkdir .ssh && sudo chmod 700 .ssh
+    curl https://raw.githubusercontent.com/mitchellh/vagrant/master/keys/vagrant.pub >> .ssh/authorized_keys
+    sudo chmod 600 .ssh/authorized_keys
 
+### Cleanup and shutdown
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
--------Needs rewriting-------
-Creare SSH directory and place vagrant keys
-
-    mkdir /home/vagrant.ssh && curl https://raw.githubusercontent.com/mitchellh/vagrant/master/keys/vagrant.pub >> /home/vagrant/.ssh/authorized_keys
-
-
-Change SSH directory owner and permissions
-
-    chmod 600 /home/vagrant/.ssh/autorized_keys && chown -R vagrant:vagrant /home/vagrant/.ssh
-
-
-
-
-
-###Final Cleanup
-Cleanup
-
-    rm -rf /tmp/*
-    yum clean all && history -c
+    apt-get clean all && history -c
 
 
 Shutdown the VM
