@@ -19,7 +19,7 @@ This step by step was created on a Windows 8.1 box using Vagrant 1.7.2, Virtual 
 - Under storage, select the CD drive and add the Ubuntu ISO.
 - Now start the new VM.
 
-##Install Centos Operating System
+##Install Ubuntu Operating System
 - Follow the installation GUI to configure regional and language setting as required.
 - Set Hostname.
 - Create user vagrant with password of vagrant (Required!) as this is a dev box don't encrypt the home directory.  
@@ -43,6 +43,25 @@ Install required apps
 
     apt-get install linux-headers-generic build-essential dkms -y
 
+###Add Vagrant User to sudoers
+echo "vagrant ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+
+###Virtualbox Addition Tools
+This step is not required but can add additional functionality such as sharing host and guess directories.
+
+First, reboot the system.
+
+    shutdown -r now
+
+Once restarted login then select devices from within the VirtualBox window and select "Insert Guest Additions CD Image" and then Mount the cdrom.
+
+    mount /dev/cdrom /media/cdrom
+    sh /media/cdrom/VBoxLinuxAdditions.run
+
+### Add vagrant non-secur key
+Change back to vagrant user (exit)
+
+    mkdir .ssh
 
 
 
@@ -60,39 +79,6 @@ Install required apps
 
 
 -------Needs rewriting-------
-
-
-
-
-Enable ntp and ssh
-
-    systemctl enable sshd.service && systemctl enable ntpd.service
-
-
-###Disable iptables and SElinux
-I have removed this to make setup simpler for a local test machine. This is not recommended for production. 
-
-Disable iptables
-
-    systemctl disable iptables.service && systemctl disable ip6tables.service
-
-
-Change Selinux to Permissive
-
-    sed -i "s/^SELINUX=.*/SELINUX=permissive/" /etc/selinux/config
-
-
-###Create Vagrant User and permissions
-Create vagrant user and set password
-
-    useradd -m vagrant && echo vagrant | passwd vagrant --stdin
-
-
-Add vagrant to sudoers and remove requiretty
-
-    sed -i "s/^\(Defaults.*requiretty\)/#\1/" /etc/sudoers && echo "vagrant ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
-
-
 Creare SSH directory and place vagrant keys
 
     mkdir /home/vagrant.ssh && curl https://raw.githubusercontent.com/mitchellh/vagrant/master/keys/vagrant.pub >> /home/vagrant/.ssh/authorized_keys
@@ -102,21 +88,6 @@ Change SSH directory owner and permissions
 
     chmod 600 /home/vagrant/.ssh/autorized_keys && chown -R vagrant:vagrant /home/vagrant/.ssh
 
-###Virtualbox Addition Tools
-This step is not required but can add additional functionality such as sharing host and guess directories.
-
-First, reboot the system.
-
-    shutdown -r now
-
-Once restarted select devices from within the VirtualBox window and select "Insert Guest Additions CD Image" and then Mount the cdrom.
-
-    mkdir /media/cdrom && mount /dev/cdrom /media/cdrom
-
-
-Install the guest additions
-
-    cd /media/cdrom && sudo ./VBoxLinuxAdditions.run
 
 
 
