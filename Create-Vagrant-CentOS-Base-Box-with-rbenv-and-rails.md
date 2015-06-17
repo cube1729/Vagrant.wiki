@@ -113,6 +113,17 @@ Install the guest additions
     
     rbenv rehash
 
+    sudo yum -y install epel-release
+    sudo yum install -y nodejs
+
+###Configure prompt for git
+
+   curl https://raw.githubusercontent.com/git/git/8976500cbbb13270398d3b3e07a17b8cc7bff43f/contrib/completion/git-prompt.sh > .git_prompt.sh
+
+    chmod 700 .git_prompt.sh
+   
+    echo -e "#git prompt\nsource ~/.git_prompt.sh\n#terminal appearence\nexport PS1='\[\033[01;32m\]\h\[\033[01;34m\]:\w\[\033[01;33m\]$(__git_ps1)\[\033[01;34m\] \$\[\033[00m\]' >> .bashrc
+
 
 ###Final Cleanup
 Cleanup
