@@ -23,10 +23,11 @@ Created: 17.06.2015
 - Select the installation destination and then start installation.
 - Configure networking to DHCP on.
 - Set the root password to vagrant.
-- Create vagrant user with password of vagrant.
+- Create vagrant user with password of vagrant make administrator.
 - Reboot when install is complete.
 
 ##Configure CentOS
+
 ###Updates and Software
 Update and Upgrade
 
